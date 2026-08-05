@@ -1,0 +1,12 @@
+# ไฟล์ระบบ / เอดิเตอร์ส่วนตัว
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+*.log
+
+# ตัวเลือกเสริม: ถ้าแต่ละ portfolio ใช้ build tool
+portfolio/*/dist/
+portfolio/*/node_modules/
+portfolio/*/.env

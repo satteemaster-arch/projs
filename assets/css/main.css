@@ -1,0 +1,329 @@
+/* ============================================================
+   PixelPOS — Shared stylesheet
+   ------------------------------------------------------------
+   ไฟล์นี้เป็น "ไฟล์กลาง" ที่หน้า Home และหน้า Team ใช้ร่วมกัน
+   ⚠️ ห้ามแก้ไฟล์นี้เพื่อสไตล์ portfolio ส่วนตัว
+      ถ้าอยากตกแต่ง portfolio ของตัวเอง ให้เขียนใน
+      portfolio/[ชื่อคุณ]/style.css แทน  (กัน merge conflict)
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* สี */
+  --bg:            #0b0f17;
+  --bg-soft:       #111726;
+  --surface:       #161d2e;
+  --surface-hover: #1d2639;
+  --border:        #263145;
+
+  --text:          #e8ecf4;
+  --text-muted:    #97a3b8;
+
+  --brand:         #4d7cff;
+  --brand-strong:  #2f5fe8;
+  --accent:        #21d4a8;
+
+  /* ระยะห่าง */
+  --gap-xs: 0.5rem;
+  --gap-sm: 1rem;
+  --gap-md: 1.75rem;
+  --gap-lg: 3rem;
+  --gap-xl: 5rem;
+
+  /* อื่น ๆ */
+  --radius:    14px;
+  --radius-sm: 8px;
+  --maxw:      1120px;
+  --shadow:    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body,
+h1, h2, h3, h4,
+p, ul, ol, figure { margin: 0; padding: 0; }
+
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a   { color: inherit; text-decoration: none; }
+
+/* ---------- 3. Base ---------- */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "IBM Plex Sans Thai", "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  /* ภาษาไทยต้องการ line-height สูงกว่าปกติ เพื่อไม่ให้สระบน/ล่างชนกัน */
+  line-height: 1.75;
+  /* ห้ามใส่ letter-spacing กับข้อความไทย — จะทำให้สระลอยหลุดจากพยัญชนะ */
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gap-sm);
+}
+
+.section { padding-block: var(--gap-xl); }
+
+.section-head { margin-bottom: var(--gap-md); }
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section-sub {
+  color: var(--text-muted);
+  margin-top: var(--gap-xs);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- 4. Navbar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 15, 23, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  min-height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  color: #08101c;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover { color: var(--brand); }
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 10vw, 7rem);
+  background:
+    radial-gradient(900px 420px at 15% -10%, rgba(77, 124, 255, 0.28), transparent 65%),
+    radial-gradient(700px 380px at 95% 10%, rgba(33, 212, 168, 0.16), transparent 60%),
+    var(--bg);
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  font-weight: 700;
+  margin-block: var(--gap-xs);
+}
+
+.hero .tagline {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.hero .lede {
+  max-width: 62ch;
+  color: var(--text-muted);
+  margin-top: var(--gap-sm);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  margin-top: var(--gap-md);
+}
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--brand-strong); }
+
+.btn-ghost {
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ---------- 7. Grid + Card (ใช้ร่วมกันทั้งบริการ / ผลงาน / สมาชิกทีม) ---------- */
+.grid {
+  display: grid;
+  gap: var(--gap-sm);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap-md);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand);
+  background: var(--surface-hover);
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: rgba(77, 124, 255, 0.14);
+  font-size: 1.3rem;
+  margin-bottom: var(--gap-sm);
+}
+
+.card h3 { font-size: 1.1rem; }
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: var(--gap-xs);
+}
+
+/* ---------- 8. การ์ดผลงาน (case study) ---------- */
+.case-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--gap-sm);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #08101c;
+  /* placeholder แทนรูป mockup จริง — เปลี่ยนเป็น <img> ได้ทีหลัง */
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+}
+.case-thumb.alt-2 { background: linear-gradient(135deg, #f0a84d, #f06d6d); }
+.case-thumb.alt-3 { background: linear-gradient(135deg, #9b6dff, #4d7cff); }
+
+.case-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  margin-top: var(--gap-sm);
+  font-size: 0.95rem;
+}
+
+.case-meta div { display: flex; gap: 0.5rem; }
+
+.case-meta dt,
+.case-meta .label {
+  color: var(--text-muted);
+  min-width: 4.5rem;
+  flex-shrink: 0;
+}
+
+.result {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 9. CTA band ---------- */
+.cta {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+  text-align: center;
+  padding-block: var(--gap-lg);
+}
+
+.cta h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.cta p  { color: var(--text-muted); margin-block: var(--gap-xs) var(--gap-md); }
+
+/* ---------- 10. Footer ---------- */
+.footer {
+  padding-block: var(--gap-md);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer a:hover { color: var(--brand); }
+
+/* ---------- 11. Responsive ---------- */
+@media (max-width: 560px) {
+  .nav-links { gap: var(--gap-sm); font-size: 0.9rem; }
+  .section   { padding-block: var(--gap-lg); }
+  .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+}
+
+/* ---------- 12. Accessibility ---------- */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
