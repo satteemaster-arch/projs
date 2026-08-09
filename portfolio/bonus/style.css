@@ -1,2 +1,34 @@
 /* สไตล์ส่วนตัวของ bonus — แก้ไฟล์นี้ได้เต็มที่
    ห้ามแก้ ../../assets/css/main.css (เป็นไฟล์กลางของทีม) */
+
+/* Make the viewport exactly match the screen height without scrolling */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation bar style overrides if needed */
+.nav {
+  flex-shrink: 0;
+}
+
+/* Main container houses the iframe to fill all remaining height */
+main {
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
