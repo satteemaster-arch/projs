@@ -57,7 +57,7 @@
           </p>
 
           <ul class="hero-stats reveal" style="--d:320ms">
-            <li><span class="stat-num" data-count="4">0</span><span class="stat-label">โปรเจกต์</span></li>
+            <li><span class="stat-num" data-count="3">0</span><span class="stat-label">โปรเจกต์</span></li>
             <li><span class="stat-num" data-count="1">0</span><span class="stat-label">รางวัล</span></li>
             <li><span class="stat-num" data-count="3">0</span><span class="stat-label">Workshop</span></li>
           </ul>
@@ -172,21 +172,53 @@
           <p class="section-sub">งานที่ได้ลงมือทำจริง ทั้งในห้องเรียนและนอกห้องเรียน</p>
         </div>
 
-        <div class="project-grid">
+        <!-- ---- โปรเจกต์หลัก: ระบบเฝ้าระวังระดับน้ำ ---- -->
+        <article class="feature-card reveal">
+          <div class="fc-head">
+            <span class="fc-badge">โปรเจกต์หลัก</span>
+            <h3>ระบบเฝ้าระวังและเตือนภัยระดับน้ำ ตำบลแม่แรม</h3>
+            <p class="pc-role">System Architect · Developer · UI/UX Designer</p>
+            <ul class="chips fc-stack">
+              <li>Python</li><li>OpenCV</li><li>Image Processing</li><li>OOP</li><li>Figma</li><li>Web Dashboard</li>
+            </ul>
+          </div>
 
-          <article class="project-card reveal">
-            <div class="pc-thumb pc-1" aria-hidden="true">🌊</div>
-            <div class="pc-body">
-              <h3>ระบบสื่อสารและเตือนภัยระดับน้ำ</h3>
-              <p class="pc-role">ผู้ประสานงานหลัก · UI/UX Designer</p>
-              <dl class="pc-meta">
-                <div><dt>คำอธิบาย</dt><dd>ออกแบบ Dashboard แสดงผลระดับน้ำแบบเรียลไทม์</dd></div>
-                <div><dt>กลุ่มเป้าหมาย</dt><dd>เจ้าหน้าที่เทศบาล และประชาชนในพื้นที่เสี่ยง</dd></div>
-                <div><dt>แก้ปัญหาอะไร</dt><dd>ช่วยเฝ้าระวังอุทกภัยให้ประชาชนเตรียมตัวได้ทัน</dd></div>
-                <div><dt>ได้เรียนรู้</dt><dd class="pc-learn">การออกแบบ UX และการทำงานร่วมกับหน่วยงานภาครัฐ</dd></div>
-              </dl>
-            </div>
-          </article>
+          <figure class="shot shot-wide">
+            <img src="shots/flood-dashboard.png" width="1888" height="902" loading="lazy"
+                 alt="แผงควบคุมหลักของระบบเฝ้าระวังระดับน้ำ แสดงระดับน้ำของแต่ละสถานีพร้อมสถานะปกติ/วิกฤต และภาพกล้องถ่ายทอดสด">
+            <figcaption>แผงควบคุมสำหรับเจ้าหน้าที่ — ระดับน้ำรายสถานี สถานะวิกฤต ภาพกล้องสด และดาวน์โหลดรายงาน</figcaption>
+          </figure>
+
+          <div class="phone-row">
+            <figure class="shot phone">
+              <img src="shots/flood-level.png" width="162" height="365" loading="lazy"
+                   alt="หน้าจอมือถือแสดงระดับน้ำปัจจุบัน 1.1 เมตร สถานะปกติ พร้อมกราฟแนวโน้ม 24 ชั่วโมง">
+              <figcaption>ระดับน้ำปัจจุบัน + แนวโน้ม 24 ชม.</figcaption>
+            </figure>
+
+            <figure class="shot phone">
+              <img src="shots/flood-forecast.png" width="212" height="203" loading="lazy"
+                   alt="หน้าจอมือถือแสดงปริมาณน้ำฝนและการคาดการณ์สภาพอากาศล่วงหน้า 5 ชั่วโมง">
+              <figcaption>ปริมาณน้ำฝนและการคาดการณ์</figcaption>
+            </figure>
+
+            <figure class="shot phone">
+              <img src="shots/flood-history.png" width="182" height="365" loading="lazy"
+                   alt="หน้าจอมือถือแสดงข้อมูลระดับน้ำย้อนหลังรายวัน พร้อมสถานะเตือนภัยของแต่ละวัน">
+              <figcaption>ข้อมูลย้อนหลังรายวัน</figcaption>
+            </figure>
+          </div>
+
+          <dl class="pc-meta fc-meta">
+            <div><dt>คำอธิบาย</dt><dd>ระบบเฝ้าระวังระดับน้ำแบบครบวงจร ใช้กล้องร่วมกับการประมวลผลภาพ (Python + OpenCV) อ่านค่าระดับน้ำจากภาพ แล้วส่งขึ้นแดชบอร์ดเรียลไทม์ — มีทั้งหน้าจอสำหรับเจ้าหน้าที่ และหน้าเว็บสำหรับประชาชนดูบนมือถือ</dd></div>
+            <div><dt>สิ่งที่ผมทำ</dt><dd>ออกแบบสถาปัตยกรรมระบบ เขียนส่วนตรวจจับระดับน้ำจากภาพ ออกแบบ UI/UX ทั้งฝั่งเจ้าหน้าที่และประชาชน และเป็นผู้ประสานงานหลักของทีม</dd></div>
+            <div><dt>กลุ่มเป้าหมาย</dt><dd>เจ้าหน้าที่เทศบาล และครัวเรือนในพื้นที่ราบลุ่มเสี่ยงอุทกภัย</dd></div>
+            <div><dt>แก้ปัญหาอะไร</dt><dd>เดิมต้องใช้คนไปอ่านค่าระดับน้ำด้วยสายตา ทำให้ช้าและคลาดเคลื่อน ระบบนี้อ่านค่าต่อเนื่องอัตโนมัติและแจ้งเตือนได้แม้ไม่มีใครอยู่หน้างาน ชาวบ้านจึงมีเวลาเตรียมตัวก่อนน้ำมาถึง</dd></div>
+            <div><dt>ได้เรียนรู้</dt><dd class="pc-learn">Image Processing, การเขียนโปรแกรมเชิงวัตถุ, การออกแบบ UX ให้คนทั่วไปเข้าใจได้ใน 3 วินาที และการทำงานร่วมกับหน่วยงานภาครัฐ</dd></div>
+          </dl>
+        </article>
+
+        <div class="project-grid">
 
           <article class="project-card reveal">
             <div class="pc-thumb pc-2" aria-hidden="true">💰</div>
@@ -203,28 +235,14 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="pc-thumb pc-3" aria-hidden="true">🐍</div>
+            <div class="pc-thumb pc-1" aria-hidden="true">🏢</div>
             <div class="pc-body">
-              <h3>Water Level Detection</h3>
-              <p class="pc-role">Programmer · Python &amp; OpenCV</p>
+              <h3>เว็บไซต์บริษัท PixelPOS</h3>
+              <p class="pc-role">Developer · งานกลุ่มปัจจุบัน</p>
               <dl class="pc-meta">
-                <div><dt>คำอธิบาย</dt><dd>ตรวจจับระดับน้ำจากภาพถ่ายด้วยการประมวลผลภาพ</dd></div>
-                <div><dt>แก้ปัญหาอะไร</dt><dd>ลดความผิดพลาดจากการอ่านค่าระดับน้ำด้วยสายตา</dd></div>
-                <div><dt>ได้เรียนรู้</dt><dd class="pc-learn">Image Processing และการเขียนโปรแกรมเชิงวัตถุ (OOP)</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="pc-thumb pc-4" aria-hidden="true">📷</div>
-            <div class="pc-body">
-              <h3>Camera-based Flood Alert System</h3>
-              <p class="pc-role">System Architect &amp; Developer</p>
-              <dl class="pc-meta">
-                <div><dt>คำอธิบาย</dt><dd>ระบบติดตามและแจ้งเตือนระดับน้ำ โดยใช้กล้องตรวจจับสถานการณ์น้ำในพื้นที่เสี่ยง</dd></div>
-                <div><dt>กลุ่มเป้าหมาย</dt><dd>ครัวเรือนและหน่วยงานในพื้นที่ราบลุ่มเสี่ยงอุทกภัย</dd></div>
-                <div><dt>แก้ปัญหาอะไร</dt><dd>ตรวจสอบสถานะน้ำจากภาพแบบต่อเนื่อง และแจ้งเตือนได้แม้ไม่ได้อยู่หน้างาน</dd></div>
-                <div><dt>ได้เรียนรู้</dt><dd class="pc-learn">การนำการประมวลผลภาพมารวมกับการออกแบบระบบแจ้งเตือนให้ใช้ได้จริง</dd></div>
+                <div><dt>คำอธิบาย</dt><dd>เว็บไซต์โปรโมทบริษัทซอฟต์แวร์จำลอง พร้อมหน้าทีมและ portfolio รายบุคคล</dd></div>
+                <div><dt>สิ่งที่ผมทำ</dt><dd>วางโครงสร้างโปรเจกต์ ตั้งค่า repository และรวมงานของทีมเข้าด้วยกัน</dd></div>
+                <div><dt>ได้เรียนรู้</dt><dd class="pc-learn">การทำงานร่วมกันด้วย Git branch และการแก้ conflict</dd></div>
               </dl>
             </div>
           </article>
@@ -285,6 +303,13 @@
 
   </main>
 
+  <!-- กล่องขยายรูป (คลิกที่ภาพหน้าจอเพื่อดูเต็ม) -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" type="button" aria-label="ปิดภาพ">✕</button>
+    <img class="lb-img" id="lightboxImg" src="" alt="">
+    <p class="lb-caption" id="lightboxCaption"></p>
+  </div>
+
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2569 PixelPOS — Portfolio ของ สัฏฐี ทำทอง</span>
@@ -319,6 +344,33 @@
         el.textContent = current;
         if (current >= target) clearInterval(timer);
       }, 220);
+    });
+
+    // ---- คลิกภาพหน้าจอเพื่อดูขนาดเต็ม ----
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCaption = document.getElementById('lightboxCaption');
+
+    function closeLightbox() {
+      lb.hidden = true;
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.shot img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        var cap = img.parentElement.querySelector('figcaption');
+        lbCaption.textContent = cap ? cap.textContent : '';
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lb.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lb.hidden) closeLightbox();
     });
 
     // ---- แถบความคืบหน้าด้านบน ----
