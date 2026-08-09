@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,253 @@
   <meta name="description" content="ทำความรู้จักทีมของ PixelPOS">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    /* Custom Team Cards Styles (mockup-inspired, matching PixelPOS theme) */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card-custom {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      border-radius: 28px;
+      padding: 30px 20px;
+      height: 520px;
+      overflow: hidden;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Left side rotated text */
+    .card-left {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: clamp(3rem, 6.5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -2px;
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    /* Right side content column */
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      width: 100%;
+      padding-left: 10px;
+      box-sizing: border-box;
+      z-index: 2;
+    }
+
+    .card-bio {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    /* Floating Area */
+    .card-ghost-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      position: relative;
+    }
+
+    .ghost-svg {
+      width: 130px;
+      height: 130px;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+      animation: floatGhost 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGhost {
+      0% {
+        transform: translateY(0px);
+      }
+
+      100% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* Retro style button */
+    .btn-retro {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-end;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-retro:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-pixel-left {
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    /* Floating 3D Cubes decorations */
+    .cube-decor {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.8;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+    }
+
+    .cube-1 {
+      top: 55%;
+      right: 12%;
+      animation: floatCube1 4s ease-in-out infinite alternate;
+    }
+
+    .cube-2 {
+      top: 35%;
+      left: 15%;
+      animation: floatCube2 5s ease-in-out infinite alternate;
+    }
+
+    .cube-3 {
+      bottom: 25%;
+      left: 30%;
+      animation: floatCube3 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCube1 {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(4px, -12px) rotate(12deg);
+      }
+    }
+
+    @keyframes floatCube2 {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(-6px, -10px) rotate(-8deg);
+      }
+    }
+
+    @keyframes floatCube3 {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(6px, -6px) rotate(15deg);
+      }
+    }
+
+    /* Specific Theme Variables (Blue & Teal brand accents) */
+    .theme-windsurf:hover {
+      border-color: var(--brand);
+    }
+
+    .theme-windsurf .card-left {
+      color: var(--brand);
+    }
+
+    .theme-windsurf .btn-retro {
+      background-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .theme-yuri:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-yuri .card-left {
+      color: var(--accent);
+    }
+
+    .theme-yuri .btn-retro {
+      background-color: var(--accent);
+      color: #0b0f17;
+    }
+
+    .theme-bonus:hover {
+      border-color: #3bbfef;
+      /* Mix of blue and teal */
+    }
+
+    .theme-bonus .card-left {
+      background: linear-gradient(180deg, var(--brand), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .theme-bonus .btn-retro {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #0b0f17;
+    }
+
+    /* Mobile Responsive adjustments */
+    @media (max-width: 480px) {
+      .card-custom {
+        flex-direction: column;
+        height: auto;
+        min-height: 480px;
+        padding: 25px 15px;
+      }
+
+      .card-left {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 2.8rem;
+        height: auto;
+        margin-bottom: 12px;
+        margin-right: 0;
+      }
+
+      .card-right {
+        padding-left: 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <!--
@@ -43,25 +288,210 @@
 
         <div class="grid">
 
-          <a class="card" href="https://portfolio-windsurf.vercel.app" target="_blank" rel="noopener">
-            <div class="card-icon" aria-hidden="true">🧭</div>
-            <h3>Windsurf</h3>
-            <p><strong>Product Manager / Owner</strong></p>
-            <p>ดูแลทิศทางของผลิตภัณฑ์และเนื้อหาที่สื่อสารกับลูกค้า</p>
+          <!-- Windsurf Card (Blue Theme) -->
+          <a class="card-custom theme-windsurf" href="https://portfolio-windsurf.vercel.app">
+            <!-- 3D Cubes decorations -->
+            <div class="cube-decor cube-1">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#93C5FD" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#60A5FA" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="var(--brand)" />
+              </svg>
+            </div>
+            <div class="cube-decor cube-2">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#93C5FD" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#60A5FA" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="var(--brand)" />
+              </svg>
+            </div>
+            <div class="cube-decor cube-3">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#93C5FD" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#60A5FA" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="var(--brand)" />
+              </svg>
+            </div>
+
+            <!-- Left Name -->
+            <div class="card-left">Windsurf</div>
+
+            <!-- Right Content -->
+            <div class="card-right">
+              <p class="card-bio">Product Manager / PO. ดูแลทิศทางของผลิตภัณฑ์และเนื้อหาที่สื่อสารกับลูกค้า</p>
+
+              <div class="card-ghost-area">
+                <svg viewBox="0 0 120 120" class="ghost-svg">
+                  <!-- Ghost Body -->
+                  <path
+                    d="M 20,60 A 40,40 0 0,1 100,60 L 100,100 L 88,90 L 76,100 L 64,90 L 52,100 L 40,90 L 28,100 L 20,90 Z"
+                    fill="var(--brand)" />
+                  <!-- Headband -->
+                  <rect x="18" y="42" width="84" height="12" fill="#111827" transform="rotate(-5 60 48)" />
+                  <path d="M 98,42 L 112,38 L 108,52 Z" fill="#111827" />
+                  <path d="M 98,46 L 110,54 L 102,60 Z" fill="#111827" />
+                  <!-- Eyes -->
+                  <ellipse cx="45" cy="62" rx="7" ry="9" fill="#111827" />
+                  <ellipse cx="75" cy="62" rx="7" ry="9" fill="#111827" />
+                  <!-- Smile -->
+                  <path d="M 54,72 Q 60,78 66,72" stroke="#111827" stroke-width="3" stroke-linecap="round"
+                    fill="none" />
+                </svg>
+              </div>
+
+              <div class="btn-retro">
+                <svg class="btn-pixel-left" width="10" height="20" viewBox="0 0 10 24" fill="currentColor">
+                  <rect x="0" y="0" width="4" height="4" />
+                  <rect x="0" y="8" width="4" height="4" />
+                  <rect x="0" y="16" width="4" height="4" />
+                  <rect x="4" y="4" width="4" height="4" />
+                  <rect x="4" y="12" width="4" height="4" />
+                  <rect x="4" y="20" width="4" height="4" />
+                </svg>
+                <span>Start Now</span>
+              </div>
+            </div>
           </a>
 
-          <a class="card" href="portfolio/yuri/index.html">
-            <div class="card-icon" aria-hidden="true">💻</div>
-            <h3>Yuri</h3>
-            <p><strong>Developer</strong></p>
-            <p>ดูแลการพัฒนาเว็บไซต์ โครงสร้าง repository และการรวมงานของทีม</p>
+          <!-- Yuri Card (Teal Theme) -->
+          <a class="card-custom theme-yuri" href="portfolio/yuri/index.html">
+            <!-- 3D Cubes decorations -->
+            <div class="cube-decor cube-1">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#A7F3D0" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#6EE7B7" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="var(--accent)" />
+              </svg>
+            </div>
+            <div class="cube-decor cube-2">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#A7F3D0" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#6EE7B7" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="var(--accent)" />
+              </svg>
+            </div>
+            <div class="cube-decor cube-3">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#A7F3D0" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#6EE7B7" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="var(--accent)" />
+              </svg>
+            </div>
+
+            <!-- Left Name -->
+            <div class="card-left">Yuri</div>
+
+            <!-- Right Content -->
+            <div class="card-right">
+              <p class="card-bio">Developer. ดูแลการพัฒนาเว็บไซต์ โครงสร้าง repository และการรวมงานของทีม</p>
+
+              <div class="card-ghost-area">
+                <svg viewBox="0 0 120 120" class="ghost-svg">
+                  <!-- Lightbulb (rays + bulb) -->
+                  <line x1="80" y1="14" x2="80" y2="6" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" />
+                  <line x1="68" y1="20" x2="62" y2="14" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" />
+                  <line x1="92" y1="20" x2="98" y2="14" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="80" cy="26" r="10" fill="#FBBF24" />
+                  <rect x="76" y="34" width="8" height="6" fill="#9CA3AF" rx="1" />
+
+                  <!-- Ghost Body -->
+                  <path
+                    d="M 20,60 A 40,40 0 0,1 100,60 L 100,100 L 88,90 L 76,100 L 64,90 L 52,100 L 40,90 L 28,100 L 20,90 Z"
+                    fill="var(--accent)" />
+                  <!-- Eyes -->
+                  <circle cx="45" cy="60" r="7" fill="#111827" />
+                  <circle cx="75" cy="60" r="7" fill="#111827" />
+                  <!-- Mouth -->
+                  <circle cx="60" cy="72" r="3.5" fill="#111827" />
+                </svg>
+              </div>
+
+              <div class="btn-retro">
+                <svg class="btn-pixel-left" width="10" height="20" viewBox="0 0 10 24" fill="currentColor">
+                  <rect x="0" y="0" width="4" height="4" />
+                  <rect x="0" y="8" width="4" height="4" />
+                  <rect x="0" y="16" width="4" height="4" />
+                  <rect x="4" y="4" width="4" height="4" />
+                  <rect x="4" y="12" width="4" height="4" />
+                  <rect x="4" y="20" width="4" height="4" />
+                </svg>
+                <span>Start Now</span>
+              </div>
+            </div>
           </a>
 
-          <a class="card" href="portfolio/bonus/index.html">
-            <div class="card-icon" aria-hidden="true">📐</div>
-            <h3>Bonus</h3>
-            <p><strong>Systems Analyst</strong></p>
-            <p>ออกแบบโครงสร้างเว็บไซต์ การนำทาง และตรวจสอบคุณภาพงาน</p>
+          <!-- Bonus Card (Blue-Teal Gradient Theme) -->
+          <a class="card-custom theme-bonus" href="portfolio/bonus/index.html">
+            <!-- 3D Cubes decorations -->
+            <div class="cube-decor cube-1">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#93F5E0" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#38BDF8" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="#0284C7" />
+              </svg>
+            </div>
+            <div class="cube-decor cube-2">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#93F5E0" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#38BDF8" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="#0284C7" />
+              </svg>
+            </div>
+            <div class="cube-decor cube-3">
+              <svg viewBox="0 0 30 30" width="30" height="30">
+                <polygon points="15,5 25,10 15,15 5,10" fill="#93F5E0" opacity="0.8" />
+                <polygon points="5,10 15,15 15,25 5,20" fill="#38BDF8" opacity="0.9" />
+                <polygon points="15,15 25,10 25,20 15,25" fill="#0284C7" />
+              </svg>
+            </div>
+
+            <!-- Left Name -->
+            <div class="card-left">Bonus</div>
+
+            <!-- Right Content -->
+            <div class="card-right">
+              <p class="card-bio">Systems Analyst. ออกแบบโครงสร้างเว็บไซต์ การนำทาง และตรวจสอบคุณภาพงาน</p>
+
+              <div class="card-ghost-area">
+                <svg viewBox="0 0 120 120" class="ghost-svg">
+                  <defs>
+                    <linearGradient id="bonus-ghost-gradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--brand)" />
+                      <stop offset="100%" stop-color="var(--accent)" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Cap -->
+                  <path d="M 22,38 C 22,25 45,20 65,22 L 68,36 Z" fill="#F472B6" />
+                  <path d="M 12,38 L 25,32 L 25,40 Z" fill="#F472B6" />
+
+                  <!-- Ghost Body -->
+                  <path
+                    d="M 20,60 A 40,40 0 0,1 100,60 L 100,100 L 88,90 L 76,100 L 64,90 L 52,100 L 40,90 L 28,100 L 20,90 Z"
+                    fill="url(#bonus-ghost-gradient)" />
+                  <!-- Sunglasses -->
+                  <polygon points="32,50 56,50 52,64 36,64" fill="#111827" />
+                  <polygon points="58,50 82,50 78,64 62,64" fill="#111827" />
+                  <line x1="52" y1="52" x2="62" y2="52" stroke="#111827" stroke-width="4" />
+                  <!-- Sunglasses Glare -->
+                  <line x1="38" y1="54" x2="48" y2="54" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  <line x1="64" y1="54" x2="74" y2="54" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  <!-- Mouth -->
+                  <line x1="55" y1="74" x2="65" y2="74" stroke="#111827" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <div class="btn-retro">
+                <svg class="btn-pixel-left" width="10" height="20" viewBox="0 0 10 24" fill="currentColor">
+                  <rect x="0" y="0" width="4" height="4" />
+                  <rect x="0" y="8" width="4" height="4" />
+                  <rect x="0" y="16" width="4" height="4" />
+                  <rect x="4" y="4" width="4" height="4" />
+                  <rect x="4" y="12" width="4" height="4" />
+                  <rect x="4" y="20" width="4" height="4" />
+                </svg>
+                <span>Start Now</span>
+              </div>
+            </div>
           </a>
 
         </div>
@@ -80,4 +510,5 @@
   </footer>
 
 </body>
+
 </html>
