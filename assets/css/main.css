@@ -258,6 +258,9 @@ h1, h2, h3 {
 }
 .case-thumb.alt-2 { background: linear-gradient(135deg, #f0a84d, #f06d6d); }
 .case-thumb.alt-3 { background: linear-gradient(135deg, #9b6dff, #4d7cff); }
+.case-thumb.alt-4 { background: linear-gradient(135deg, #4dd6a8, #3aa0d6); }
+.case-thumb.alt-5 { background: linear-gradient(135deg, #f2d24d, #f09a4d); }
+.case-thumb.alt-6 { background: linear-gradient(135deg, #6de0d2, #4d8bff); }
 
 .case-meta {
   display: flex;
